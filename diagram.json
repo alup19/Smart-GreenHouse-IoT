@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp1", "top": 172.8, "left": 196.84, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": 174.4,
+      "left": 9.6,
+      "attrs": { "temperature": "21.4" }
+    },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 86.4, "left": 341.2, "attrs": {} },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": 436.5,
+      "left": 217.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 92.4,
+      "left": -149.8,
+      "attrs": { "color": "green" }
+    },
+    { "type": "wokwi-led", "id": "led2", "top": 111.6, "left": 71, "attrs": { "color": "blue" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 167.15,
+      "left": 115.2,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 253.55,
+      "left": 393.6,
+      "attrs": { "value": "220" }
+    },
+    { "type": "wokwi-hc-sr04", "id": "ultrasonic1", "top": -27.3, "left": 120.7, "attrs": {} }
+  ],
+  "connections": [
+    [ "dht1:VCC", "esp1:3V3", "red", [ "h124.8", "v-76.8" ] ],
+    [ "dht1:SDA", "esp1:15", "green", [ "v0" ] ],
+    [ "dht1:GND", "esp1:GND.1", "black", [ "v0" ] ],
+    [ "pot1:GND", "esp1:GND.1", "black", [ "v0" ] ],
+    [ "esp1:34", "pot1:SIG", "green", [ "h0" ] ],
+    [ "pot1:VCC", "esp1:3V3", "red", [ "v0" ] ],
+    [ "ldr1:VCC", "esp1:3V3", "red", [ "h0" ] ],
+    [ "ldr1:GND", "esp1:GND.1", "black", [ "h0" ] ],
+    [ "ldr1:AO", "esp1:35", "green", [ "h0" ] ],
+    [ "led2:A", "r1:1", "green", [ "v0" ] ],
+    [ "esp1:18", "r1:2", "green", [ "h0" ] ],
+    [ "led2:C", "esp1:GND.1", "green", [ "v0" ] ],
+    [ "r2:2", "esp1:19", "green", [ "v0" ] ],
+    [ "r2:1", "led1:A", "green", [ "v0" ] ],
+    [ "led1:C", "esp1:GND.1", "green", [ "v0" ] ],
+    [ "esp1:5V", "ultrasonic1:VCC", "red", [ "h0" ] ],
+    [ "ultrasonic1:TRIG", "esp1:5", "green", [ "v0" ] ],
+    [ "ultrasonic1:GND", "esp1:GND.1", "black", [ "v0" ] ],
+    [ "esp1:17", "ultrasonic1:ECHO", "green", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
