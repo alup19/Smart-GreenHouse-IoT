@@ -4,29 +4,15 @@ Projeto de uma estufa inteligente baseada em ESP32. O firmware lê sensores de c
 
 > **Escopo:** o circuito fornecido é uma simulação para Wokwi. Os LEDs representam ventilador e bomba, e o potenciômetro representa o sensor de umidade do solo. Para montagem física, consulte a seção [Adaptação para hardware real](#adaptação-para-hardware-real).
 
-## Identificação do projeto
+## Equipe
 
 - **Título:** Estufa Inteligente IoT
 - **Integrantes:** Alberto Ucker Parker e Vitor Manoel Mascarenhas Borba.
 - **Modalidade:** projeto digital simulado no Wokwi, com ESP32 virtual e aplicativo complementar feito no MIT App Inventor.
 
-## Conferência dos requisitos da proposta
-
-| Requisito | Situação no projeto | O que falta para a entrega |
-|---|---|---|
-| Identificação (título e integrantes) | Título incluído | Preencher os nomes dos integrantes acima. |
-| Descrição, objetivo e utilidade | Descritos neste README | Nenhuma alteração necessária. |
-| Componentes e ferramentas | Componentes, pinos, bibliotecas, Wokwi, MQTT e App Inventor documentados | Nenhuma alteração necessária. |
-| Funcionamento | Regras automáticas, modo manual, comunicação MQTT e proteções explicados | Nenhuma alteração necessária. |
-| Código-fonte (sketch) | Está no arquivo `sketch.ino`, identificado e explicado neste documento | Enviar o arquivo junto com o README/documento. |
-| Evidências | Duas capturas incluídas abaixo a partir de `imgs/apk.jpg` e `imgs/wokwi.png`. | Nenhuma; as imagens já estão na pasta do projeto. |
-| URL pública do simulador | Link Wokwi informado na seção de execução | Abrir em janela anônima e confirmar que não exige login/permissão; se necessário, ajustar a visibilidade do projeto e atualizar o link. |
-
-> A proposta pede um documento. Este README reúne as informações exigidas; confirme se o professor aceita Markdown como documento ou exporte/converta para PDF antes de enviar no Blackboard. Para o projeto digital, entregue também a URL pública do Wokwi. O link está registrado, mas seu acesso anônimo ainda precisa ser validado manualmente no navegador.
-
 ## Evidências do projeto
 
-As duas capturas abaixo registram o aplicativo e a simulação Wokwi em execução.
+Capturas do aplicativo e da simulação em execução.
 
 ### Evidência 1 — Aplicativo Android conectado ao MQTT
 
@@ -48,7 +34,7 @@ A captura mostra o circuito ESP32 no Wokwi e o Monitor Serial. Nesse registro, o
 - `app/Estufa_Inteligente_IoT.aia` — fonte editável do projeto MIT App Inventor (blocos e telas).
 - `app/Estufa_Inteligente_IoT.apk` — aplicativo Android já compilado.
 
-## Descrição, objetivo e utilidade
+## Visão geral
 
 O projeto simula uma estufa que acompanha temperatura e umidade do ar, umidade do solo, luminosidade e nível de água do reservatório. Seu objetivo é demonstrar como sensores, regras de automação, atuadores e comunicação IoT podem ajudar a manter condições adequadas para plantas. Na aplicação prática, a ventilação ajuda a responder ao calor e a irrigação atende ao solo seco, respeitando o nível mínimo do reservatório para evitar acionar a bomba sem água. No simulador, LEDs representam os atuadores e permitem observar as decisões do sistema.
 ## Como o sistema funciona
@@ -85,7 +71,7 @@ O nível do reservatório é calculado a partir da distância medida: o código 
 
 ## Executar no Wokwi
 
-1. Abra [o projeto Wokwi](https://wokwi.com/projects/481791613595354113). Antes da entrega, teste esse link em uma janela anônima: ele deve abrir sem depender da conta do criador. Se não abrir, ajuste o compartilhamento no Wokwi e substitua o link por uma URL pública. Se quiser sua própria cópia, crie um projeto ESP32 novo no Wokwi e importe/adicione `diagram.json`, `sketch.ino` e `libraries.txt` (ou copie o código para o editor e reproduza as ligações do diagrama).
+1. Abra [o projeto Wokwi](https://wokwi.com/projects/481791613595354113) para iniciar a simulação. Para criar sua própria cópia, use um projeto ESP32 novo no Wokwi e importe/adicione `diagram.json`, `sketch.ino` e `libraries.txt` (ou copie o código para o editor e reproduza as ligações do diagrama).
 2. Confirme a placa ESP32 DevKit e as dependências da seção [Bibliotecas](#bibliotecas).
 3. Inicie a simulação pelo botão verde **Start Simulation**.
 4. Abra o **Serial Monitor** a 115200 baud. As mensagens mostram a conexão Wi-Fi, conexão MQTT, leituras, automação, alertas e JSON publicado.
@@ -215,6 +201,3 @@ O projeto atual não foi calibrado nem validado para uma instalação física. A
 3. Abra o APK Android ou importe o `.aia` no MIT App Inventor.
 4. Use o mesmo prefixo MQTT no firmware e no app.
 5. Modifique sensores no simulador para validar limiares, bloqueio de segurança e comandos manuais.
-
-
-
